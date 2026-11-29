@@ -8,7 +8,7 @@
 
 ## 1. Project Overview
 
-**Goal**: Build Lemme out, a browser-only work-leave-time calculator with two calculation modes: start time plus total work hours, and current time plus hours remaining. Breaks are not deducted; results are displayed in 12-hour AM/PM format. Users may opt into a reminder at the calculated leave time, with an in-page countdown and browser notification while the app remains open. There are no push notifications when the app is closed. The project is designed so that time calculations and reminder timing are independently testable.
+**Goal**: Build Lemme out, a browser-only work-leave-time calculator with two calculation modes: start time plus total work hours, and a live time-left countdown derived from those same values. Breaks are not deducted; results are displayed in 12-hour AM/PM format. Time calculations run locally in the browser and are independently testable.
 
 **App Type**: SPA
 
@@ -41,7 +41,7 @@
 |---------------|------------|---------------------|----------------------|----------------|
 | Azure Static Web Apps | Serve the built single-page calculator | — | npm run dev | Essential |
 
-No database, file storage, queue, cache, backend API, or sign-in is required. Calculations and the optional reminder run locally in the browser; browser notification permission is requested when needed. The page must remain open for the countdown and notification to operate. Do not add service-worker push or closed-app notifications.
+No database, file storage, queue, cache, backend API, or sign-in is required. Calculations and the live time-left countdown run locally in the browser. No reminder notifications are included.
 
 ---
 
@@ -87,7 +87,7 @@ Double-check any ❓ tools are installed before proceeding. Browser debugging ca
 |------|-------|---------|--------|
 | Leave Time Calculator | `/` | Enter either the start time and total work hours, or current time and remaining hours, then read the estimated leave time. | `header, main, tabs, split(form|card-list), actions` |
 
-Reminder behavior: reminder is opt-in. When enabled, show a live in-page countdown to the calculated leave time and schedule a browser notification for that time, requesting notification permission when needed. The browser page must remain open; no push or notification delivery is promised after it closes. Keep the reminder control and countdown visibly associated with the calculated result.
+The “Hours left” mode derives a live countdown from the start time and workday length. It does not request notification permission or send reminders.
 
 ### Sample Content
 
@@ -99,7 +99,7 @@ Leave Time Calculator — calculation examples:
 | Now + hours remaining | 2:15 PM | 2.25 | 4:30 PM |
 | Now + hours remaining | 11:40 AM | 5.5 | 5:10 PM |
 
-Default form values: mode: Start + total hours · start time: 8:30 AM · workday length: 7 hours 15 minutes · reminder: off until the user opts in. No break duration is included in either calculation.
+Default form values: mode: Start + total hours · start time: 8:30 AM · workday length: 7 hours 15 minutes. No break duration is included in either calculation.
 
 ---
 
